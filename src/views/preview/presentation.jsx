@@ -48,7 +48,13 @@ const onKeyPress = e => {
     }
 };
 
+const openSourceWayTranslations = {
+    'total_free': '完全免费开源',
+    'total_closed': '完全闭源',
+}
+
 const PreviewPresentation = ({
+    userId,
     addToStudioOpen,
     adminModalOpen,
     adminPanelOpen,
@@ -189,7 +195,9 @@ const PreviewPresentation = ({
             } else {
                 banner = (<Banner
                     className="banner-success"
-                    message={<FormattedMessage id="project.share.sharedShort" />}
+                    message={<FormattedMessage id="project.share.sharedShort" values={{
+                        openSourceWay: openSourceWayTranslations[projectInfo.openSourceWay]
+                    }} />}
                 />);
             }
         } else if (!isShared) {
@@ -222,6 +230,16 @@ const PreviewPresentation = ({
             />);
         }
     }
+
+    const couldSave = (openSourceWay) => {
+        const isAuthor = userId == projectInfo.author.id;
+        if (openSourceWay == 'total_free') {
+            return true;
+        } else if (isAuthor) {
+            return true;
+        }
+        return false;
+    };
 
     const extensionChips = (
         <FlexRow className="extension-list">
@@ -403,7 +421,7 @@ const PreviewPresentation = ({
                                     backpackVisible={canUseBackpack}
                                     basePath="/"
                                     canRemix={canRemix}
-                                    canSave={canSave}
+                                    canSave={couldSave(projectInfo.openSourceWay) && canSave}
                                     className="guiPlayer"
                                     cloudHost={cloudHost}
                                     hasCloudPermission={isScratcher}
@@ -864,7 +882,8 @@ PreviewPresentation.propTypes = {
     customStageSize: PropTypes.shape({
         width: PropTypes.number,
         height: PropTypes.number
-    })
+    }),
+    userId: PropTypes.number,
 };
 
 module.exports = injectIntl(PreviewPresentation);

@@ -204,3 +204,16 @@
         }
     }
 }
+
+.open-source-selection {
+    & > label {
+        margin-right: 12px;
+        display: inline-block;
+        width: unset;
+
+        & > input {
+            width: unset !important;
+            margin: 0.5rem;
+        }
+    }
+}

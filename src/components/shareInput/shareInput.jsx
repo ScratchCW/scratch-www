@@ -66,13 +66,15 @@ const inputProjectInformation = (base, callback) => {
                     const {
                         title,
                         instructions,
-                        description
+                        description,
+                        openSourceWay
                     } = info;
                     callback();
                     store.dispatch(previewActions.updateProjectInfo({
                         title,
                         instructions,
-                        description
+                        description,
+                        openSourceWay
                     }));
                 } else {
                     throw new Error(`错误代码：${res.statusCode}`);

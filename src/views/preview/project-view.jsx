@@ -56,6 +56,8 @@ const localStorageAvailable = 'localStorage' in window && window.localStorage !=
 
 const Notice = require('../../components/notice/notice.jsx');
 
+const {selectUserId} = require('../../redux/session.js');
+
 class Preview extends React.Component {
     constructor (props) {
         super(props);
@@ -792,6 +794,7 @@ class Preview extends React.Component {
                         })}
                     >
                         <PreviewPresentation
+                            userId={this.props.userId}
                             customStageSize={this.props.customStageSize}
                             IntlGUI={IntlGUI}
                             addToStudioOpen={this.state.addToStudioOpen}
@@ -1095,6 +1098,7 @@ const mapStateToProps = state => {
     const isShared = !projectInfoPresent || state.preview.projectInfo.is_published;
 
     return {
+        userId: selectUserId(state),
         authorId: authorId,
         authorThumbnailUrl: thumbnailUrl(authorId),
         authorUsername: authorUsername,

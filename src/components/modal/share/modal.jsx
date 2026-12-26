@@ -20,7 +20,8 @@ class ShareModal extends React.Component {
         super(props);
         this.state = {
             coverPreview: null,
-            isDefault: true
+            isDefault: true,
+            selectedWay: null,
         };
         this.titleRef = createRef();
         this.instructionsRef = createRef();
@@ -65,13 +66,15 @@ class ShareModal extends React.Component {
                 description,
                 classes,
                 coverImage,
+                openSourceWay: this.state.selectedWay,
                 projectInfo: this.props.projectInfo
             });
         }
         this.props.onUpdate({
             title,
             instructions,
-            description
+            description,
+            openSourceWay: this.state.selectedWay,
         });
         this.handleClose();
     };
@@ -170,6 +173,57 @@ class ShareModal extends React.Component {
                                 </div>
                             </div>
                             <div className="share-modal-form-group">
+                                <label
+                                    htmlFor="labels"
+                                    className="main-label"
+                                    required
+                                >开源方式</label>
+                                <div className="share-modal-form-input">
+                                    <div className='open-source-selection'>
+                                        <label key="total_free" style={{ marginRight: 12 }}>
+                                            <input
+                                                type="radio"
+                                                name="open_source_way"
+                                                value="total_free"
+                                                checked={this.state.selectedWay === "total_free"}
+                                                onChange={(e) => this.setState({selectedWay: e.target.value})}
+                                                required
+                                            />
+                                            完全免费开源
+                                        </label>
+                                        <label key="total_fee" style={{ marginRight: 12 }}>
+                                            <input
+                                                type="radio"
+                                                name="open_source_way"
+                                                value="total_fee"
+                                                checked={this.state.selectedWay === "total_fee"}
+                                                onChange={(e) => this.setState({selectedWay: e.target.value})}
+                                                disabled
+                                                required
+                                            />
+                                            <span style={{color: 'rgb(170, 170, 170)'}}>完全有赏开源(正在开发中...)</span>
+                                        </label>
+                                        <label key="total_closed" style={{ marginRight: 12 }}>
+                                            <input
+                                                type="radio"
+                                                name="open_source_way"
+                                                value="total_closed"
+                                                checked={this.state.selectedWay === "total_closed"}
+                                                onChange={(e) => this.setState({selectedWay: e.target.value})}
+                                                required
+                                            />
+                                            完全闭源
+                                        </label>
+                                    </div>
+                                    <small className="share-modal-hint">
+                                        请选择开源方式。
+                                        <span style={{color: 'red'}}>
+                                            请注意：所有有赏开源和闭源部分（包括代码、造型、声音）请务必保证为原创或经过原作者同意，不能将任何未经原作者同意的代码、造型、声音设置为有赏开源或闭源！
+                                        </span>
+                                    </small>
+                                </div>
+                            </div>
+                            <div className="share-modal-form-group" style={{marginTop: '0.5rem'}}>
                                 <label
                                     className="main-label"
                                     required
