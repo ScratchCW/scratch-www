@@ -909,7 +909,7 @@ class Preview extends React.Component {
                                 backpackHost={this.props.backpackHost}
                                 backpackVisible={couldOpen(this.props.projectInfo.openSourceWay) && this.props.canUseBackpack} // 闭源时不能用背包
                                 basePath="/"
-                                canCreateCopy={this.props.canCreateCopy}
+                                canCreateCopy={couldOpen(this.props.projectInfo.openSourceWay) && this.props.canCreateCopy}
                                 canCreateNew={this.props.canCreateNew}
                                 canEditTitle={this.props.canEditTitleInEditor}
                                 canRemix={couldOpen(this.props.projectInfo.openSourceWay) && this.props.canRemix}
