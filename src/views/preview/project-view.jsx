@@ -780,6 +780,16 @@ class Preview extends React.Component {
             );
         }
 
+        const couldOpen = (openSourceWay) => {
+            const isAuthor = this.props.userId === this.props.authorId;
+            if (openSourceWay === 'total_free') {
+                return true;
+            } else if (isAuthor) {
+                return true;
+            }
+            return false;
+        };
+
         return (
             <React.Fragment>
                 <Meta
@@ -794,7 +804,6 @@ class Preview extends React.Component {
                         })}
                     >
                         <PreviewPresentation
-                            userId={this.props.userId}
                             customStageSize={this.props.customStageSize}
                             IntlGUI={IntlGUI}
                             addToStudioOpen={this.state.addToStudioOpen}
@@ -805,14 +814,14 @@ class Preview extends React.Component {
                             backpackHost={this.props.backpackHost}
                             canAddToStudio={this.props.canAddToStudio}
                             canDeleteComments={this.props.isAdmin || this.props.userOwnsProject}
-                            canRemix={this.props.canRemix}
+                            canRemix={couldOpen(this.props.projectInfo.openSourceWay) && this.props.canRemix}
                             canReport={this.props.canReport}
                             canRestoreComments={this.props.isAdmin}
-                            canSave={this.props.canSave}
+                            canSave={couldOpen(this.props.projectInfo.openSourceWay) && this.props.canSave}
                             canShare={this.props.canShare || this.props.isAdmin}
                             canSeeShare={this.props.userOwnsProject || this.props.isAdmin}
                             canToggleComments={this.props.canToggleComments}
-                            canUseBackpack={this.props.canUseBackpack}
+                            canUseBackpack={couldOpen(this.props.projectInfo.openSourceWay) && this.props.canUseBackpack} // 闭源时不能用背包
                             cloudHost={this.props.cloudHost}
                             comments={this.props.comments}
                             editable={this.props.isEditable}
@@ -898,13 +907,13 @@ class Preview extends React.Component {
                                 authorThumbnailUrl={this.props.authorThumbnailUrl}
                                 authorUsername={this.props.authorUsername}
                                 backpackHost={this.props.backpackHost}
-                                backpackVisible={this.props.canUseBackpack}
+                                backpackVisible={couldOpen(this.props.projectInfo.openSourceWay) && this.props.canUseBackpack} // 闭源时不能用背包
                                 basePath="/"
                                 canCreateCopy={this.props.canCreateCopy}
                                 canCreateNew={this.props.canCreateNew}
                                 canEditTitle={this.props.canEditTitleInEditor}
-                                canRemix={this.props.canRemix}
-                                canSave={this.props.canSave}
+                                canRemix={couldOpen(this.props.projectInfo.openSourceWay) && this.props.canRemix}
+                                canSave={couldOpen(this.props.projectInfo.openSourceWay) && this.props.canSave}
                                 canShare={this.props.canShare}
                                 cloudHost={this.props.cloudHost}
                                 enableCommunity={this.props.enableCommunity}

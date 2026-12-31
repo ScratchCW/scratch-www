@@ -54,7 +54,6 @@ const openSourceWayTranslations = {
 }
 
 const PreviewPresentation = ({
-    userId,
     addToStudioOpen,
     adminModalOpen,
     adminPanelOpen,
@@ -231,16 +230,6 @@ const PreviewPresentation = ({
         }
     }
 
-    const couldSave = (openSourceWay) => {
-        const isAuthor = userId == projectInfo.author.id;
-        if (openSourceWay == 'total_free') {
-            return true;
-        } else if (isAuthor) {
-            return true;
-        }
-        return false;
-    };
-
     const extensionChips = (
         <FlexRow className="extension-list">
             {extensions && extensions.map(extension => (
@@ -357,18 +346,18 @@ const PreviewPresentation = ({
                             </FlexRow>
                             <MediaQuery minWidth={frameless.mobile}>
                                 <div className="project-buttons">
-                                    {canRemix &&
+                                    {(canRemix || projectInfo.openSourceWay === 'total_closed') &&
                                         <Button
                                             alt={intl.formatMessage({id: 'project.remixButton.altText'})}
                                             className={classNames([
                                                 'remix-button',
                                                 {
-                                                    disabled: isRemixing || !isProjectLoaded,
+                                                    disabled: projectInfo.openSourceWay === 'total_closed' || isRemixing || !isProjectLoaded,
                                                     remixing: isRemixing
                                                 }
                                             ])}
-                                            disabled={isRemixing || !isProjectLoaded}
-                                            title={intl.formatMessage({id: 'project.remixButton.altText'})}
+                                            disabled={projectInfo.openSourceWay === 'total_closed' || isRemixing || !isProjectLoaded}
+                                            title={projectInfo.openSourceWay === 'total_closed' ? '作者设置了完全闭源，无法改编' : intl.formatMessage({id: 'project.remixButton.altText'})}
                                             onClick={onRemix}
                                         >
                                             {isRemixing ? (
@@ -420,8 +409,8 @@ const PreviewPresentation = ({
                                     backpackHost={backpackHost}
                                     backpackVisible={canUseBackpack}
                                     basePath="/"
-                                    canRemix={couldSave(projectInfo.openSourceWay) && canRemix}
-                                    canSave={couldSave(projectInfo.openSourceWay) && canSave}
+                                    canRemix={canRemix}
+                                    canSave={canSave}
                                     className="guiPlayer"
                                     cloudHost={cloudHost}
                                     hasCloudPermission={isScratcher}
@@ -883,7 +872,6 @@ PreviewPresentation.propTypes = {
         width: PropTypes.number,
         height: PropTypes.number
     }),
-    userId: PropTypes.number,
 };
 
 module.exports = injectIntl(PreviewPresentation);
