@@ -54,6 +54,7 @@ const openSourceWayTranslations = {
 }
 
 const PreviewPresentation = ({
+    isAuthor,
     addToStudioOpen,
     adminModalOpen,
     adminPanelOpen,
@@ -346,7 +347,7 @@ const PreviewPresentation = ({
                             </FlexRow>
                             <MediaQuery minWidth={frameless.mobile}>
                                 <div className="project-buttons">
-                                    {(canRemix || projectInfo.openSourceWay === 'total_closed') &&
+                                    {(canRemix || (!isAuthor && projectInfo.openSourceWay === 'total_closed')) &&
                                         <Button
                                             alt={intl.formatMessage({id: 'project.remixButton.altText'})}
                                             className={classNames([
@@ -358,7 +359,7 @@ const PreviewPresentation = ({
                                             ])}
                                             disabled={projectInfo.openSourceWay === 'total_closed' || isRemixing || !isProjectLoaded}
                                             title={projectInfo.openSourceWay === 'total_closed' ? '作者设置了完全闭源，无法改编' : intl.formatMessage({id: 'project.remixButton.altText'})}
-                                            onClick={onRemix}
+                                            onClick={canRemix && onRemix}
                                         >
                                             {isRemixing ? (
                                                 <FormattedMessage id="project.remixButton.remixing" />
@@ -765,6 +766,7 @@ const PreviewPresentation = ({
 };
 
 PreviewPresentation.propTypes = {
+    isAuthor: PropTypes.bool,
     addToStudioOpen: PropTypes.bool,
     adminModalOpen: PropTypes.bool,
     adminPanelOpen: PropTypes.bool,

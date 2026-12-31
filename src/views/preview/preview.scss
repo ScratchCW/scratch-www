@@ -290,6 +290,7 @@ $stage-width: 480px;
 
     .remix-button.disabled {
         opacity: .6;
+        cursor: not-allowed;
     }
 
     .remix-button.remixing {

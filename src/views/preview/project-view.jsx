@@ -5,6 +5,7 @@ const bindAll = require('lodash.bindall');
 const classNames = require('classnames');
 const React = require('react');
 const PropTypes = require('prop-types');
+const {compose} = require('redux');
 const {connect} = require('react-redux');
 const injectIntl = require('react-intl').injectIntl;
 const parser = require('scratch-parser');
@@ -37,7 +38,9 @@ const frameless = require('../../lib/frameless');
 const {inputProjectInformation} = require('../../components/shareInput/shareInput.jsx');
 
 const GUI = require('scratch-gui');
-const IntlGUI = injectIntl(GUI.default);
+const TWPackagerIntegrationHOC = GUI.TWPackagerIntegrationHOC;
+
+const IntlGUI = injectIntl(compose(TWPackagerIntegrationHOC)(GUI.default));
 
 if (GUI.AddonChannels.reloadChannel) {
     GUI.AddonChannels.reloadChannel.addEventListener('message', () => {
@@ -50,7 +53,6 @@ if (GUI.AddonChannels.changeChannel) {
         GUI.SettingsStore.setStoreWithVersionCheck(e.data);
     });
 }
-
 
 const localStorageAvailable = 'localStorage' in window && window.localStorage !== null;
 
@@ -780,8 +782,8 @@ class Preview extends React.Component {
             );
         }
 
+        const isAuthor = this.props.userId == this.props.authorId; // 只比值
         const couldOpen = (openSourceWay) => {
-            const isAuthor = this.props.userId === this.props.authorId;
             if (openSourceWay === 'total_free') {
                 return true;
             } else if (isAuthor) {
@@ -804,6 +806,7 @@ class Preview extends React.Component {
                         })}
                     >
                         <PreviewPresentation
+                            isAuthor={isAuthor}
                             customStageSize={this.props.customStageSize}
                             IntlGUI={IntlGUI}
                             addToStudioOpen={this.state.addToStudioOpen}
